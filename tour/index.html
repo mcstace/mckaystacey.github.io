@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  /><title>Sunrise & Sunset · Casa Isabela</title
+  ><link rel="stylesheet" href="style.css" />
+  <body>
+    <main id="tour" aria-label="Isabela penthouse 3D tour">
+      <div id="stage"></div>
+      <div id="labels"></div>
+      <div class="top">
+        <button class="circle" id="fullscreen" aria-label="Full screen">
+          <i data-lucide="maximize"></i>
+        </button>
+        <div id="times">
+          <button><i data-lucide="sun"></i>Day</button
+          ><button><i data-lucide="sunset"></i>Dusk</button
+          ><button><i data-lucide="moon"></i>Night</button>
+        </div>
+        <button class="circle" id="reset" aria-label="Reset view">
+          <i data-lucide="rotate-ccw"></i>
+        </button>
+      </div>
+      <div id="hint">Drag to orbit · Pinch or scroll to zoom</div>
+      <div class="controls">
+        <button id="inside">
+          <i data-lucide="layers"></i><span>Step inside</span></button
+        ><button id="spots"><i data-lucide="list"></i>Places</button
+        ><button id="skip">Skip intro</button>
+      </div>
+      <div id="menu" hidden></div>
+      <div id="card" hidden></div>
+      <small id="concept">Unofficial concept</small>
+    </main>
+    <dialog id="gallery">
+      <div class="bar">
+        <strong id="caption"></strong
+        ><button id="closeGallery" aria-label="Close photos">
+          <i data-lucide="x"></i>
+        </button>
+      </div>
+      <div id="album"></div>
+      <div id="single" hidden>
+        <img id="big" alt="" /><button id="prev" aria-label="Previous">
+          <i data-lucide="chevron-left"></i></button
+        ><button id="next" aria-label="Next">
+          <i data-lucide="chevron-right"></i></button
+        ><button id="back"><i data-lucide="grid-2x2"></i>All photos</button>
+      </div>
+    </dialog>
+    <div id="loading" role="status">Loading 3D tour…</div>
+    <noscript>Enable JavaScript to explore this tour.</noscript>
+    <script src="./main.js" defer></script>
+  </body>
+</html>
