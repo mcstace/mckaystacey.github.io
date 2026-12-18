@@ -52,5 +52,25 @@
     <div id="loading" role="status">Loading 3D tour…</div>
     <noscript>Enable JavaScript to explore this tour.</noscript>
     <script src="./main.js" defer></script>
+    <script>
+      // Phones can report the wrong size while the page opens, without a later
+      // resize event. Re-measure whenever the 3D canvas doesn't fill the screen.
+      (() => {
+        const stage = document.getElementById("stage");
+        const fit = () => {
+          const c = stage.querySelector("canvas");
+          if (!c || !stage.clientHeight) return;
+          if (
+            Math.abs(c.clientWidth - stage.clientWidth) > 1 ||
+            Math.abs(c.clientHeight - stage.clientHeight) > 1
+          )
+            window.dispatchEvent(new Event("resize"));
+        };
+        const soon = () => [0, 150, 500, 1200, 2500].forEach((t) => setTimeout(fit, t));
+        if (window.ResizeObserver) new ResizeObserver(soon).observe(stage);
+        ["load", "pageshow", "orientationchange"].forEach((e) => addEventListener(e, soon));
+        if (window.visualViewport) visualViewport.addEventListener("resize", soon);
+      })();
+    </script>
   </body>
 </html>
